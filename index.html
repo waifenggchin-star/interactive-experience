@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ALYSHA — A Special Day</title>
+<meta name="description" content="A cinematic birthday experience, made just for Alysha Seng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══════════ CINEMATIC INTRO ══════════ -->
+<section id="cineIntro" class="cine-intro">
+  <div class="cine-rays" aria-hidden="true"></div>
+  <div class="cine-vignette" aria-hidden="true"></div>
+  <canvas id="cineParticles" class="particles-canvas"></canvas>
+  <div class="cine-inner">
+    <p class="cine-eyebrow" id="cineLine1">A special day is coming…</p>
+    <h1 class="cine-name" id="cineName" aria-label="Alysha Seng">ALYSHA&nbsp;SENG</h1>
+    <div class="cine-rule"><span></span><i>✦</i><span></span></div>
+    <p class="cine-sub" id="cineLine2">a birthday experience, made just for you</p>
+    <button class="cine-skip" id="cineSkip">skip intro</button>
+  </div>
+</section>
+
+<!-- ══════════ LOADING ══════════ -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-star">✦</div>
+</div>
+
+<!-- ══════════ ENVELOPE INTRO (LEVEL 01) ══════════ -->
+<section id="intro" class="intro">
+  <canvas id="introParticles" class="particles-canvas"></canvas>
+  <div class="envelope-scene">
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-letter"><div class="env-letter-inner">
+        <span class="env-heart">❦</span>
+      </div></div>
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">A</div>
+    </div>
+    <p class="intro-eyebrow">LEVEL 01 · THE BEGINNING</p>
+    <h1 class="intro-name">Hey Alysha Seng…</h1>
+    <p class="intro-sub">I made something special for you — a little adventure, one surprise at a time.</p>
+    <button class="btn btn-gold" id="openBtn">OPEN YOUR SURPRISE</button>
+    <p class="intro-hint">tap to begin ✦</p>
+  </div>
+</section>
+
+<!-- ══════════ MAIN EXPERIENCE ══════════ -->
+<main id="main" class="main hidden">
+  <canvas id="bgParticles" class="particles-canvas"></canvas>
+  <div class="balloons" aria-hidden="true">
+    <span class="balloon b1">🎈</span><span class="balloon b2">🎈</span>
+    <span class="balloon b3">🎈</span><span class="balloon b4">🎈</span>
+    <span class="balloon b5">🎈</span><span class="balloon b6">🎈</span>
+  </div>
+
+  <!-- progress + music -->
+  <div class="topbar">
+    <button class="music-btn" id="musicBtn" title="toggle music">♪</button>
+    <div class="progress-wrap" title="your journey">
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-stars" id="progressStars"></div>
+    </div>
+    <button class="map-btn" id="mapBtn" title="level map">✦ map</button>
+  </div>
+
+  <!-- secret stars -->
+  <button class="secret-star" id="secretStar" title="?">✦</button>
+  <button class="secret-left" id="secretWishBtn" title="?">✦</button>
+
+  <!-- ═══ LEVEL 01 — HERO / WELCOME ═══ -->
+  <header class="hero" id="hero" data-level="1">
+    <div class="level-veil" data-veil="1">
+      <div class="veil-card"><span class="veil-lock">🔒</span><p>completed</p></div>
+    </div>
+    <p class="hero-eyebrow reveal">LEVEL 01 · THE BEGINNING</p>
+    <h1 class="hero-title" id="heroTitle" data-clicks="0">HAPPY BIRTHDAY,<br><em>ALYSHA</em><br><span class="hero-surname">SENG</span> <span class="cake-emoji">🎂</span></h1>
+    <p class="hero-sub reveal">Today is all about you — a seven-level celebration, one beautiful surprise at a time.</p>
+    <a href="#map" class="btn btn-outline reveal" id="heroCta">begin your journey ↓</a>
+    <div class="scroll-hint">scroll to explore</div>
+  </header>
+
+  <!-- ═══ LEVEL MAP HUB ═══ -->
+  <section class="section map-section" id="map">
+    <div class="section-inner">
+      <p class="step-label reveal">LEVEL SELECT</p>
+      <h2 class="section-title reveal">The Birthday Journey</h2>
+      <p class="section-sub reveal">Complete each level to unlock the next. Every surprise is yours to revisit.</p>
+      <div class="level-grid" id="levelGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══ LEVEL 02 — MAKE A WISH ═══ -->
+  <section class="section" id="s1" data-level="2">
+    <div class="level-veil" data-veil="2">
+      <div class="veil-card"><span class="veil-lock">🔒</span><p>locked</p></div>
+    </div>
+    <div class="section-inner">
+      <p class="step-label reveal">LEVEL 02</p>
+      <h2 class="section-title reveal">Make a Wish</h2>
+
+      <!-- stage 1 : the cake -->
+      <div id="wishStageCake">
+        <p class="section-sub reveal" style="margin-bottom:2rem">Before we continue…<br>take a moment to make a birthday wish.</p>
+        <div class="cake-scene reveal" id="cakeScene">
+          <div class="cake">
+            <div class="cake-plate"></div>
+            <div class="cake-tier tier3"></div>
+            <div class="cake-tier tier2"></div>
+            <div class="cake-tier tier1"></div>
+            <div class="cake-frosting"></div>
+            <div class="candles">
+              <div class="candle"><div class="flame"></div><div class="stick"></div></div>
+              <div class="candle"><div class="flame"></div><div class="stick"></div></div>
+              <div class="candle"><div class="flame"></div><div class="stick"></div></div>
+              <div class="candle"><div class="flame"></div><div class="stick"></div></div>
+              <div class="candle"><div class="flame"></div><div class="stick"></div></div>
+            </div>
+            <div class="cake-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <button class="btn btn-gold reveal" id="wishCta">make a wish ✦</button>
+      </div>
+
+      <!-- stage 2 : wish input -->
+      <div id="wishStageInput" class="hidden">
+        <h3 class="wish-heading reveal">MAKE A WISH, ALYSHA <span>✨</span></h3>
+        <p class="wish-note reveal">Write it here — it stays on your device, seen by no one else.</p>
+        <div class="wish-input-wrap reveal">
+          <textarea id="wishInput" maxlength="300" rows="4"
+            placeholder="Dear universe, this year I wish for…"></textarea>
+          <div class="wish-meta"><span id="wishCount">0</span>/300</div>
+        </div>
+        <div class="wish-actions reveal">
+          <button class="btn btn-gold" id="wishSubmit">MAKE MY WISH</button>
+          <button class="btn btn-ghost hidden" id="wishClear">clear saved wish</button>
+        </div>
+        <button class="btn btn-ghost" id="wishBack" style="margin-top:1rem">← back to the cake</button>
+      </div>
+
+      <!-- stage 3 : candles -->
+      <div id="wishStageCandles" class="hidden">
+        <div id="cakeSlot"></div>
+        <p class="section-sub" style="margin:2rem auto 1.5rem">Your wish is safe among the stars.<br>Now — blow out the candles.</p>
+        <button class="btn btn-gold" id="blowCandles">✦ blow out the candles ✦</button>
+        <p class="cake-msg hidden" id="cakeMsg">May your wish come true.</p>
+        <button class="btn btn-ghost hidden" id="levelDone2">beautiful → back to the map</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ LEVEL 03 — MYSTERY GIFTS ═══ -->
+  <section class="section" id="s2" data-level="3">
+    <div class="level-veil" data-veil="3">
+      <div class="veil-card"><span class="veil-lock">🔒</span><p>locked</p></div>
+    </div>
+    <div class="section-inner">
+      <p class="step-label reveal">LEVEL 03</p>
+      <h2 class="section-title reveal">Three Little Gifts</h2>
+      <p class="section-sub reveal">One of these boxes holds a message. Two hold even more. Go on — open them all.</p>
+      <div class="gifts-row reveal" id="giftsRow">
+        <div class="gift" data-gift="0">
+          <div class="gift-box"><div class="gift-lid"></div><div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div><div class="gift-bow">🎀</div></div>
+          <p class="gift-name">the sweet one</p>
+        </div>
+        <div class="gift" data-gift="1">
+          <div class="gift-box"><div class="gift-lid"></div><div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div><div class="gift-bow">🎀</div></div>
+          <p class="gift-name">wishes inside</p>
+        </div>
+        <div class="gift" data-gift="2">
+          <div class="gift-box"><div class="gift-lid"></div><div class="gift-ribbon-v"></div><div class="gift-ribbon-h"></div><div class="gift-bow">🎀</div></div>
+          <p class="gift-name">the unexpected</p>
+        </div>
+      </div>
+      <div class="gift-modal hidden" id="giftModal">
+        <div class="gift-modal-card">
+          <button class="modal-close" id="giftClose">×</button>
+          <div class="gift-modal-content" id="giftModalContent"></div>
+        </div>
+      </div>
+      <button class="btn btn-ghost hidden" id="giftsDone">keep going →</button>
+    </div>
+  </section>
+
+  <!-- ═══ LEVEL 04 — LUCKY MOMENTS ═══ -->
+  <section class="section" id="s3" data-level="4">
+    <div class="level-veil" data-veil="4">
+      <div class="veil-card"><span class="veil-lock">🔒</span><p>locked</p></div>
+    </div>
+    <div class="section-inner">
+      <p class="step-label reveal">LEVEL 04 · PART 01</p>
+      <h2 class="section-title reveal">The Lucky Spin</h2>
+      <p class="section-sub reveal">Give it a whirl — the wheel only grants good things.</p>
+      <div class="wheel-wrap reveal">
+        <div class="wheel-pointer">▼</div>
+        <canvas id="wheelCanvas" width="320" height="320"></canvas>
+      </div>
+      <p class="wheel-result" id="wheelResult"></p>
+      <button class="btn btn-gold reveal" id="spinBtn">spin the wheel</button>
+      <button class="btn btn-ghost hidden" id="wheelDone">ooh, lucky you →</button>
+    </div>
+  </section>
+
+  <section class="section" id="s4" data-level="4">
+    <div class="level-veil" data-veil="4b">
+      <div class="veil-card"><span class="veil-lock">🔒</span><p>locked</p></div>
+    </div>
+    <div class="section-inner">
+      <p class="step-label reveal">LEVEL 04 · PART 02</p>
+      <h2 class="section-title reveal">Scratch to Reveal</h2>
+      <p class="section-sub reveal">Grab a coin — or just your finger. Scratch the shiny layer away.</p>
+      <div class="scratch-wrap reveal">
+        <canvas id="scratchCanvas" width="340" height="200"></canvas>
+        <div class="scratch-hint" id="scratchHint">scratch here ✦</div>
+      </div>
+      <button class="btn btn-ghost hidden" id="scratchDone">revealed beautifully →</button>
+    </div>
+  </section>
+
+  <!-- ═══ LEVEL 05 — STAR ADVENTURE ═══ -->
+  <section class="section night" id="s5" data-level="5">
+    <div class="level-veil" data-veil="5">
+      <div class="veil-card"><span class="veil-lock">🔒</span><p>locked</p></div>
+    </div>
+    <div class="section-inner">
+      <p class="step-label reveal">LEVEL 05 · PART 01</p>
+      <h2 class="section-title reveal">The Secret Stars</h2>
+      <p class="section-sub reveal">Five stars are hiding in the night sky. Each one holds a wish for you.</p>
+      <div class="stars-field" id="starsField">
+        <button class="sky-star" data-star="0">★</button>
+        <button class="sky-star" data-star="1">★</button>
+        <button class="sky-star" data-star="2">★</button>
+        <button class="sky-star" data-star="3">★</button>
+        <button class="sky-star" data-star="4">★</button>
+      </div>
+      <p class="star-wish" id="starWish"></p>
+      <button class="btn btn-ghost hidden" id="starsDone">the sky is on your side →</button>
+    </div>
+  </section>
+
+  <section class="section" id="s6" data-level="5">
+    <div class="level-veil" data-veil="5b">
+      <div class="veil-card"><span class="veil-lock">🔒</span><p>locked</p></div>
+    </div>
+    <div class="section-inner">
+      <p class="step-label reveal">LEVEL 05 · PART 02</p>
+      <h2 class="section-title reveal">Star Catcher</h2>
+      <p class="section-sub reveal">20 seconds. Catch as many falling stars as you can. Every star counts.</p>
+      <div class="game-wrap reveal">
+        <div class="game-hud">
+          <span id="gameTime">20</span>s &nbsp;·&nbsp; <span id="gameScore">0</span> stars
+        </div>
+        <canvas id="gameCanvas" width="360" height="420"></canvas>
+        <div class="game-overlay" id="gameOverlay">
+          <p id="gameMsg">Ready?</p>
+          <button class="btn btn-gold" id="gameStart">start</button>
+        </div>
+      </div>
+      <p class="game-unlock hidden" id="gameUnlock">✦ You caught them all — here is your prize: <em>you are officially the star of this birthday.</em> ✦</p>
+      <button class="btn btn-ghost hidden" id="gameDone">one more thing awaits →</button>
+    </div>
+  </section>
+
+  <!-- ═══ LEVEL 06 — AWARDS ═══ -->
+  <section class="section" id="s7" data-level="6">
+    <div class="level-veil" data-veil="6">
+      <div class="veil-card"><span class="veil-lock">🔒</span><p>locked</p></div>
+    </div>
+    <div class="section-inner">
+      <p class="step-label reveal">LEVEL 06</p>
+      <h2 class="section-title reveal">The Award Ceremony</h2>
+      <p class="section-sub reveal">And the winner of every award ever is… well, you already knew that.</p>
+      <div class="awards-stage reveal" id="awardsStage">
+        <div class="award-card hidden" data-award="0">
+          <div class="award-trophy">🏆</div>
+          <h3>Main Character Energy Award</h3>
+          <p>For making every single day feel like the plot twist we didn't see coming.</p>
+        </div>
+        <div class="award-card hidden" data-award="1">
+          <div class="award-trophy">☀️</div>
+          <h3>Sunshine Personality Award</h3>
+          <p>For being the warmest, brightest presence in every room.</p>
+        </div>
+        <div class="award-card hidden" data-award="2">
+          <div class="award-trophy">✨</div>
+          <h3>Best Vibes Award</h3>
+          <p>For radiating good energy that is honestly contagious.</p>
+        </div>
+        <div class="award-card hidden" data-award="3">
+          <div class="award-trophy">💖</div>
+          <h3>Special Human Award</h3>
+          <p>The highest honour — for simply being you.</p>
+        </div>
+      </div>
+      <button class="btn btn-gold reveal" id="awardBtn">present the awards</button>
+      <button class="btn btn-ghost hidden" id="awardsDone">there is one more thing… →</button>
+    </div>
+  </section>
+
+  <!-- ═══ LEVEL 07 — GRAND FINALE ═══ -->
+  <section class="finale hidden" id="finale" data-level="7">
+    <div class="level-veil" data-veil="7">
+      <div class="veil-card"><span class="veil-lock">🔒</span><p>locked</p></div>
+    </div>
+    <canvas id="finaleParticles"></canvas>
+    <canvas id="fwCanvas"></canvas>
+    <div class="finale-inner">
+      <p class="finale-tease hidden" id="finaleTease">WAIT… THERE'S ONE MORE THING</p>
+      <button class="btn btn-gold hidden" id="finaleStart">✦ begin the finale ✦</button>
+      <h2 class="finale-name" id="finaleName">ALYSHA<br><span>SENG</span></h2>
+      <div class="finale-letter hidden" id="finaleLetter">
+        <p>Dear Alysha,</p>
+        <p>I hope this birthday brings you countless reasons to smile.</p>
+        <p>May your new chapter be filled with happiness, wonderful surprises, exciting adventures and beautiful memories.</p>
+        <p>Keep being yourself, keep shining, and never stop doing the things that make you happy.</p>
+        <p>You deserve an amazing year ahead.</p>
+        <p class="finale-sign">Happy Birthday, Alysha! ✨</p>
+        <p class="finale-made">Made with care, just for you.</p>
+      </div>
+      <p class="finale-bigwish hidden" id="finaleBigWish">HAPPY BIRTHDAY, ALYSHA!</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>made with love · happy birthday alysha ✦</p>
+  </footer>
+</main>
+
+<!-- ═══ WISH NIGHT-SKY OVERLAY ═══ -->
+<div class="wish-sky hidden" id="wishSky">
+  <canvas id="wishSkyParticles"></canvas>
+  <div class="wish-stage">
+    <div class="wish-card" id="wishCard"><p id="wishCardText"></p></div>
+    <div class="wish-star" id="wishStar">★</div>
+    <p class="wish-sent hidden" id="wishSent">Your wish has been sent to the stars. ✨</p>
+    <button class="btn btn-gold hidden" id="wishContinue">continue ✦</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
