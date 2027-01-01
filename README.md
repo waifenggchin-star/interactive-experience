@@ -1,8 +1,8 @@
-# ALYSHA — A Special Day
+# interactive-experience
 
-A beautiful, interactive and cinematic birthday surprise experience, created for **Alysha Seng**.
+A premium interactive web experience featuring animations, mini-games and immersive storytelling.
 
-A private digital birthday gift — a seven-level adventure of surprises, wishes, games and a fireworks finale.
+A cinematic, self-contained digital experience — a seven-level journey of surprises, wishes, games and a fireworks finale.
 
 ## The Experience
 
